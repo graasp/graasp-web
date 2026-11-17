@@ -43,7 +43,7 @@ The default core path is `../core`, next to this repo. Core needs its dependenci
 
 - **178 routes in 49 modules.** About 110 are item features.
 - **102 routes write to the database.** `item` and `action` (the activity log) are each written by 33 routes, and `item_membership` by 25.
-- **Side effects:** 24 routes publish to websockets, 16 send email, 36 enqueue jobs (mostly search reindexing), 46 touch file storage, 41 touch the search index, and 22 call external services.
+- **Side effects:** 24 routes publish to websockets, 16 send email, 36 enqueue jobs (but 35 of these are a false positive, see ADR 0009: item writes update the search index inline, and only the folder export and `/search/rebuild` really enqueue), 46 touch file storage, 41 touch the search index, and 22 call external services.
 - **3 websocket endpoints:** `/api/ws` (realtime updates through Redis) and the two collaborative page endpoints `/api/items/pages/:id/ws` and `/ws/read`.
 - **Nine auth mechanisms:** session required or optional (with validated, member and guest checks), the app iframe JWT, a magic-link token, a password-reset token, an email-change token, captcha, the admin shared secret, and a header secret.
 - **Routes with no auth check:** `/health`, `/status`, `/version`, `/maintenance/next`, `/logout`, `/app-items/list`, `/items/flags`, the two public short-link lookups, and `/items/collections/search/rebuild` (which checks a header secret in the handler).

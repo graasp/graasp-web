@@ -2,7 +2,7 @@
 
 How to move one group of core's API routes into admin. Every group follows the same steps and becomes two ordinary `ready-for-agent` issues: **Scenarios** and then **Port**.
 
-Read first: `CONTEXT.md` (Core migration terms), [`docs/core-inventory/README.md`](../core-inventory/README.md) and ADRs 0003 (Ash), 0004 (proxy), 0005 (session), 0006 (websockets), 0007 (contract tests) and 0008 (rollback by redeploy).
+Read first: `CONTEXT.md` (Core migration terms), [`docs/core-inventory/README.md`](../core-inventory/README.md) and ADRs 0003 (Ash), 0004 (proxy), 0005 (session), 0006 (websockets), 0007 (contract tests), 0008 (rollback by redeploy) and 0009 (jobs).
 
 ## Ground rules
 
@@ -16,7 +16,7 @@ Read first: `CONTEXT.md` (Core migration terms), [`docs/core-inventory/README.md
 - **Publishers are split out.** A route that publishes on `/api/ws` never sits in an ordinary group: it belongs to the **Websocket Wave** (ADR 0006), the single group holding `/api/ws` and its 17 publishers.
 - **Tiny modules merge** into a neighbour when they share resources (for example `tag` with `item/tag`).
 - **One agent session per group.** A module too large for one session is split into reads and writes.
-- **Job and search side effects**: a group with a Job or Search effect in the inventory waits for the background-jobs decision (graasp-web#326) before its issues are filed.
+- **Job and search side effects** (ADR 0009): a Job moves with the route that enqueues it, as a plain Oban worker enqueued inside the Ash action's transaction, never through BullMQ. Search-index writes go through an Oban Job built from the shared search document builder, which the first group that writes to the index builds. The inventory's `buildIndex` job on 35 item write routes is a false positive: those routes write to the index inline.
 
 ## Foundation
 
@@ -52,7 +52,7 @@ Plugs for the rarer auth mechanisms are built by the first group that needs them
 2. **Actions and policies** on those resources. Item access goes through the shared item policies (`authorize_with: :error` for 403/404). Add to the existing domain (Items, Memberships, Members, Apps, Chat, Publications, ...) and don't create a domain per group.
 3. **Controller and serializer**: `AdminWeb.CoreApi.<Group>Controller` calls the domain's code interface with `actor:`, and `AdminWeb.CoreApi.<Group>JSON` reproduces core's response shape.
 4. **Routes**: add them under `scope "/api"` in the `:core_api` pipeline. A route in the router is a Ported Route (ADR 0004), so there is no separate switch.
-5. **Side effects**: `action` rows through the shared recorder, emails with core's recipient, template and variables, storage calls, and external calls behind Mox.
+5. **Side effects**: `action` rows through the shared recorder, emails with core's recipient, template and variables, storage calls, Jobs and search-index writes (ADR 0009), and external calls behind Mox.
 6. Make every scenario of the group pass.
 7. Run `mix precommit`.
 

@@ -128,6 +128,10 @@ _Avoid_: snapshot, cassette, expected output
 A declared difference from core's behaviour for one Scenario, allowed only because a recorded decision accepted it. Never a different status code.
 _Avoid_: exception, known difference, allowlist
 
+**Job**:
+Work a Core Route hands off to run after it has answered, such as building an export or rebuilding the search index. It is identified by its name and arguments, whichever backend queues it, and it only exists if the request's changes were saved.
+_Avoid_: task, background process, worker (that's what runs it)
+
 **Actor**:
 The account a Ported Route request acts for: a Member or a guest, identified by core's session cookie. Item operations are authorized against the Actor. A request without a valid session has no Actor. Distinct from an admin user.
 _Avoid_: current user, scope (reserved for admin users), caller
