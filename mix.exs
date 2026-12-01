@@ -160,7 +160,7 @@ defmodule Admin.MixProject do
       {:yolo, github: "spaenleh/yolo_elixir", branch: "main"},
       {:ortex, "~> 0.1.10"},
       {:nx, "~> 0.12.1"},
-      {:exla, "~> 0.12"},
+      {:exla, "~> 0.13"},
       {:evision, "~> 0.2"},
       {:kino, "~> 0.16"},
       {:kino_yolo, github: "poeticoding/kino_yolo", branch: "main"},
