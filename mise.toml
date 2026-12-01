@@ -1,6 +1,6 @@
 [tools]
 elixir = "1.19.7"
-erlang = "28.3.3"
+erlang = "28.5"
 node = '24'
 
 [hooks]
