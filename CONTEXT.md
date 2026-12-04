@@ -108,6 +108,10 @@ _Avoid_: legacy route, passthrough
 A set of Core Routes ported together, by default one module of the core inventory. No group except the Websocket Wave contains a route that publishes on the notification socket.
 _Avoid_: batch, slice, module (that's the inventory's unit)
 
+**Opener**:
+The Route Group that starts a phase of the port order and builds what the rest of that phase reuses. The other groups of the phase wait for it, then move in parallel.
+_Avoid_: pilot, first group, foundation (that's the one-off groundwork before any group)
+
 **Websocket Wave**:
 The single cutover in which core's notification socket and every Core Route that publishes on it move to admin at the same moment, and roll back together. Clients only receive a route's notifications when the same backend serves both the route and the socket.
 _Avoid_: websocket migration, realtime port
