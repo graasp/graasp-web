@@ -1,0 +1,10 @@
+{
+  "ash_functions_version": 7,
+  "installed": [
+    "ltree",
+    "uuid-ossp",
+    "citext",
+    "btree_gist",
+    "ash-functions"
+  ]
+}

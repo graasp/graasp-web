@@ -88,6 +88,10 @@ jobs:
       - name: Compiles without warnings
         run: mix compile --warnings-as-errors
 
+      # Step: Check that Ash resources and their migration snapshots match (ADR 0003).
+      - name: Check Ash migrations
+        run: mix ash_postgres.generate_migrations --check
+
       # Step: Check that the checked in code has already been formatted.
       # This step fails if something was found unformatted.
       # Customize this step as desired.

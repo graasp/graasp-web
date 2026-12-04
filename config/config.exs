@@ -114,6 +114,33 @@ config :phoenix, :json_library, Jason
 # Pin ex_aws to Jason, our only JSON library (Poison is not a dependency)
 config :ex_aws, json_codec: Jason
 
+# Ash domain layer over core's tables (ADR 0003)
+config :admin, ash_domains: [Admin.Core.Items, Admin.Core.Memberships, Admin.Core.Members]
+
+# ltree `@>` as `ancestor_or_self(ancestor, descendant)` in Ash expressions;
+# changing this list recompiles the `ash` dependency
+config :ash, custom_expressions: [Admin.Core.Expressions.AncestorOrSelf]
+
+# These enable behaviors that will become the default in the next major version
+# of Ash, as `mix ash.install` sets them. See
+# https://hexdocs.pm/ash/backwards-compatibility-config.html
+config :ash,
+  allow_forbidden_field_for_relationships_by_default: true,
+  include_embedded_source_by_default?: false,
+  show_keysets_for_all_actions?: false,
+  default_page_type: :keyset,
+  policies: [no_filter_static_forbidden_reads?: false],
+  keep_read_action_loads_when_loading?: false,
+  default_actions_require_atomic?: true,
+  read_action_after_action_hooks_in_order?: true,
+  bulk_actions_default_to_errors?: true,
+  transaction_rollback_on_error?: true,
+  redact_sensitive_values_in_errors?: true,
+  # Postgres counts `varchar(n)` in characters
+  default_string_length_count: :codepoints,
+  infer_generic_action_reactors?: false,
+  many_to_many_destroy_destination_on_match?: true
+
 # Open telemetry configuration
 config :opentelemetry, span_processor: {Sentry.OpenTelemetry.SpanProcessor, []}
 config :opentelemetry, sampler: {Sentry.OpenTelemetry.Sampler, []}
