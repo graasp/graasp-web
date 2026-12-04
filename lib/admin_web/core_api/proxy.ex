@@ -20,6 +20,8 @@ defmodule AdminWeb.CoreApi.Proxy do
   `content-encoding` and `content-length` survive. Uploads and exports use
   their own Finch pool with a long timeout. When core can't be reached the
   answer is 502, when it is too slow 504, in core's Fastify error shape.
+  Finch is called directly rather than through Req, which buffers request
+  bodies and retries.
 
   Every `/api` request runs in an `[:admin, :proxy, :request]` telemetry span
   whose metadata has the core route template (`route`, `"unknown"` when no
@@ -91,11 +93,16 @@ defmodule AdminWeb.CoreApi.Proxy do
   def child_specs do
     # core (Fastify) keeps idle connections 72 s: drop ours well before, so a
     # request never goes out on a connection core is closing
-    pool = [size: 50, conn_max_idle_time: 30_000]
+    pool = [conn_max_idle_time: 30_000]
 
     [
-      Supervisor.child_spec({Finch, name: @finch, pools: %{default: pool}}, id: @finch),
-      Supervisor.child_spec({Finch, name: @long_finch, pools: %{default: pool}}, id: @long_finch)
+      Supervisor.child_spec({Finch, name: @finch, pools: %{default: [size: 100] ++ pool}},
+        id: @finch
+      ),
+      Supervisor.child_spec(
+        {Finch, name: @long_finch, pools: %{default: [size: 50] ++ pool}},
+        id: @long_finch
+      )
     ]
   end
 
@@ -119,7 +126,7 @@ defmodule AdminWeb.CoreApi.Proxy do
       opts[:maintenance] ->
         span(metadata, "admin", fn -> send_error(conn, 503, "Graasp is under maintenance") end)
 
-      match_kind(match) == :websocket or ported?(conn, opts) ->
+      websocket?(match) or ported?(conn, opts) ->
         serve_in_admin(conn, metadata)
 
       opts[:forward] == false ->
@@ -131,6 +138,8 @@ defmodule AdminWeb.CoreApi.Proxy do
   end
 
   def call(conn, _opts), do: conn
+
+  defp websocket?(match), do: match_kind(match) == :websocket
 
   defp match_kind({kind, _template}), do: kind
   defp match_kind(:unknown), do: nil
@@ -209,7 +218,7 @@ defmodule AdminWeb.CoreApi.Proxy do
 
     state = %{conn: conn, status: nil, body: :unread, client_error: nil}
 
-    case Finch.stream_while(request, finch, state, &relay/2, receive_timeout: timeout) do
+    case stream(request, finch, state, timeout) do
       {:ok, %{conn: %{state: state} = conn}} when state in [:chunked, :sent] ->
         halt(conn)
 
@@ -222,6 +231,17 @@ defmodule AdminWeb.CoreApi.Proxy do
     end
   end
 
+  # Every connection of the pool busy for longer than Finch's pool timeout:
+  # Finch raises, which would otherwise be a 500 outside core's error shape.
+  defp stream(request, finch, state, timeout) do
+    Finch.stream_while(request, finch, state, &relay/2, receive_timeout: timeout)
+  rescue
+    error in RuntimeError ->
+      if String.starts_with?(error.message, "Finch was unable to provide a connection"),
+        do: {:error, %Finch.Error{reason: :pool_timeout}, state},
+        else: reraise(error, __STACKTRACE__)
+  end
+
   defp core_url(conn, opts) do
     base =
       Keyword.get_lazy(opts, :core_url, fn -> Application.fetch_env!(:admin, :backend_origin) end)
@@ -232,8 +252,6 @@ defmodule AdminWeb.CoreApi.Proxy do
   end
 
   defp request_headers(conn) do
-    dropped = hop_by_hop(conn.req_headers)
-
     forwarded_for =
       case get_req_header(conn, "x-forwarded-for") do
         [] -> peer(conn)
@@ -241,20 +259,21 @@ defmodule AdminWeb.CoreApi.Proxy do
       end
 
     conn.req_headers
-    |> Enum.reject(fn {name, _value} -> name in dropped or name == "x-forwarded-for" end)
+    |> drop_hop_by_hop()
+    |> Enum.reject(fn {name, _value} -> name == "x-forwarded-for" end)
     |> Kernel.++([{"x-forwarded-for", forwarded_for}])
   end
 
   defp peer(conn), do: conn.remote_ip |> :inet.ntoa() |> to_string()
 
-  # The hop-by-hop headers, plus any header the `connection` header names.
-  defp hop_by_hop(headers) do
+  # Drops the hop-by-hop headers, and any header the `connection` header names.
+  defp drop_hop_by_hop(headers) do
     named =
       for {"connection", value} <- headers,
           name <- Utils.list(value),
           do: String.downcase(name)
 
-    @hop_by_hop ++ named
+    Enum.reject(headers, fn {name, _value} -> name in @hop_by_hop or name in named end)
   end
 
   # A request has a body when it says so; reading it streams it to core in chunks.
@@ -284,10 +303,7 @@ defmodule AdminWeb.CoreApi.Proxy do
     resp_headers =
       headers
       |> Enum.map(fn {name, value} -> {String.downcase(name), value} end)
-      |> then(fn headers ->
-        dropped = hop_by_hop(headers)
-        Enum.reject(headers, fn {name, _value} -> name in dropped end)
-      end)
+      |> drop_hop_by_hop()
 
     conn = without_compression(%{conn | resp_headers: resp_headers})
 
@@ -332,7 +348,8 @@ defmodule AdminWeb.CoreApi.Proxy do
     raise __MODULE__.AbortedError, error
   end
 
-  defp upstream_failed(%{conn: conn}, %{__exception__: true, reason: :timeout}) do
+  defp upstream_failed(%{conn: conn}, %{__exception__: true, reason: reason})
+       when reason in [:timeout, :pool_timeout] do
     send_error(conn, 504, "Core did not answer in time")
   end
 
