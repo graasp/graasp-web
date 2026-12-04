@@ -52,6 +52,12 @@ defmodule AdminWeb.Telemetry do
         unit: {:native, :millisecond}
       ),
 
+      # Core API proxy (see AdminWeb.CoreApi.Proxy)
+      summary("admin.proxy.request.stop.duration",
+        tags: [:backend, :method, :route, :status],
+        unit: {:native, :millisecond}
+      ),
+
       # Database Metrics
       summary("admin.repo.query.total_time",
         unit: {:native, :millisecond},

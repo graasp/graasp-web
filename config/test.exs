@@ -69,6 +69,10 @@ config :admin, :umami,
 
 config :admin, :admin_shared_secret, "test-shared-secret"
 
+# The `/api` proxy never forwards in tests: an unported request gets a 501 and
+# is marked unported, so the contract tests report it as pending (ADR 0007)
+config :admin, AdminWeb.CoreApi.Proxy, forward: false
+
 config :admin, :graasp_apps_jwt_secret, "test-graasp-apps-jwt-secret"
 config :admin, :graasp_app_key, "test-chatbot-app-key"
 config :admin, :chatbot_frame_ancestors, ["http://localhost:3114"]

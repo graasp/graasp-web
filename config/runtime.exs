@@ -172,6 +172,12 @@ if config_env() == :prod do
   #       In production these configs have the same value.
   config :admin, base_host: base_host
   config :admin, backend_origin: "https://#{base_host}"
+
+  # Maintenance gating for core's API: when set, every `/api` request gets a
+  # 503 from the proxy plug (see AdminWeb.CoreApi.Proxy)
+  config :admin, AdminWeb.CoreApi.Proxy,
+    maintenance: System.get_env("API_MAINTENANCE") in ~w(true 1)
+
   config :admin, client_origin: "https://#{base_host}"
   config :admin, umami_origin: "https://umami.#{base_host}"
   config :admin, library_origin: "https://library.#{base_host}"

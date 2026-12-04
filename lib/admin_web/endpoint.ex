@@ -47,6 +47,11 @@ defmodule AdminWeb.Endpoint do
   plug Plug.RequestId
   plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
 
+  # Streams every `/api` request admin doesn't serve to core (ADR 0004). It
+  # must run before the parsers (which consume the body), `Plug.MethodOverride`,
+  # `Plug.Head` (which turns HEAD into GET) and the session.
+  plug AdminWeb.CoreApi.Proxy
+
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json],
     pass: ["*/*"],
