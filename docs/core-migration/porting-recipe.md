@@ -12,6 +12,8 @@ Read first: `CONTEXT.md` (Core migration terms), [`docs/core-inventory/README.md
 
 ## What a route group is
 
+The groups, their phases and their Openers are listed in [`route-groups.md`](route-groups.md).
+
 - By default, **one module of the core inventory** (`## item/itemBookmark` in [`ROUTES.md`](../core-inventory/ROUTES.md)), so names match the inventory.
 - **Publishers are split out.** A route that publishes on `/api/ws` never sits in an ordinary group: it belongs to the **Websocket Wave** (ADR 0006), the single group holding `/api/ws` and its 17 publishers.
 - **Tiny modules merge** into a neighbour when they share resources (for example `tag` with `item/tag`).
@@ -75,7 +77,7 @@ The Port issue closes on merge. After deploy, the telemetry span should show `ba
 
 ## Issue templates
 
-File the Scenarios issue first, then the Port issue blocked by it and by the Foundation. Generate the route checklist from `docs/core-inventory/routes.json`.
+File the Scenarios issue first, then the Port issue blocked by it, by the Foundation and by the Openers that [`route-groups.md`](route-groups.md) puts before it. Generate the route checklist from `docs/core-inventory/routes.json`.
 
 ### Scenarios: `<group>`
 
