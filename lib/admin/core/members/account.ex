@@ -2,8 +2,8 @@ defmodule Admin.Core.Members.Account do
   @moduledoc """
   core's `account` table: members (`individual`) and guests.
 
-  `migrate? false`: core's schema owns the table until this resource describes it
-  completely (ADR 0003, transition step 2). No policies yet: nothing reads it on
+  `migrate? false`: Ash doesn't generate migrations for the table until this
+  resource describes it completely (ADR 0003, transition step 2). No policies yet: nothing reads it on
   an actor's behalf.
   """
   use Ash.Resource,

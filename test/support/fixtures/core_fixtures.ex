@@ -42,7 +42,7 @@ defmodule Admin.CoreFixtures do
     %{id: id, path: path}
   end
 
-  @doc ~s(Grants `permission` ("read", "write" or "admin") on `item` to the account.)
+  @doc ~s[Grants `permission` ("read", "write" or "admin") on `item` to the account.]
   def membership_row(account_id, item, permission) do
     Repo.query!(
       "INSERT INTO item_membership (account_id, item_path, permission) VALUES ($1, $2::text::ltree, $3::text::permission_enum)",
@@ -52,7 +52,7 @@ defmodule Admin.CoreFixtures do
     :ok
   end
 
-  @doc ~s(Sets a visibility ("public" or "hidden") on `item`.)
+  @doc ~s[Sets a visibility ("public" or "hidden") on `item`.]
   def visibility_row(item, type) do
     Repo.query!(
       "INSERT INTO item_visibility (item_path, type) VALUES ($1::text::ltree, $2::text::item_visibility_type)",

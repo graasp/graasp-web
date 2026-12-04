@@ -5,18 +5,33 @@ defmodule Admin.Repo.Migrations.AddItemMembershipAccountIdItemPathIndex do
   Needs `btree_gist`, installed by the previous migration.
 
   Built concurrently so core's writes to `item_membership` aren't blocked, which
-  can't run inside a transaction.
+  can't run inside a transaction. A failed concurrent build leaves an invalid
+  index behind under the same name, so a rerun drops it first.
   """
   use Ecto.Migration
 
   @disable_ddl_transaction true
   @disable_migration_lock true
 
-  def change do
-    create_if_not_exists index(:item_membership, [:account_id, :item_path],
-                           name: "IDX_gist_item_membership_account_id_item_path",
-                           using: "gist",
-                           concurrently: true
-                         )
+  @index_name "IDX_gist_item_membership_account_id_item_path"
+
+  def up do
+    drop_if_exists index(:item_membership, [:account_id, :item_path],
+                     name: @index_name,
+                     concurrently: true
+                   )
+
+    create index(:item_membership, [:account_id, :item_path],
+             name: @index_name,
+             using: "gist",
+             concurrently: true
+           )
+  end
+
+  def down do
+    drop_if_exists index(:item_membership, [:account_id, :item_path],
+                     name: @index_name,
+                     concurrently: true
+                   )
   end
 end
