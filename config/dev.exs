@@ -159,3 +159,6 @@ config :admin, :chatbot_frame_ancestors, [
   "http://localhost:3114",
   "http://localhost:3005"
 ]
+
+# Explain which policy check failed in Ash's Forbidden errors
+config :ash, policies: [show_policy_breakdowns?: true]

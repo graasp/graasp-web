@@ -51,7 +51,7 @@ Plugs for the rarer auth mechanisms are built by the first group that needs them
 ### Port issue
 
 1. **Resources**: reuse the existing Ash resources. A table that no resource owns yet gets one with `migrate? false`, declaring core's constraint and index names (ADR 0003, transition step 2).
-2. **Actions and policies** on those resources. Item access goes through the shared item policies (`authorize_with: :error` for 403/404). Add to the existing domain (Items, Memberships, Members, Apps, Chat, Publications, ...) and don't create a domain per group.
+2. **Actions and policies** on those resources. Item access goes through the shared item policies on `Admin.Core.Items.Item` (the `effective_permission` calculation, the `Admin.Core.Items.Checks.AtLeast` check, and `authorize_with: :error` for 403/404, as `Admin.Core.Items.get_item/2` does). Domains live under `Admin.Core` (`Admin.Core.Items`, `Admin.Core.Memberships`, `Admin.Core.Members`, then Apps, Chat, Publications, ...), apart from the older Ecto contexts on the same tables: add to the existing domain and don't create a domain per group.
 3. **Controller and serializer**: `AdminWeb.CoreApi.<Group>Controller` calls the domain's code interface with `actor:`, and `AdminWeb.CoreApi.<Group>JSON` reproduces core's response shape.
 4. **Routes**: add them under `scope "/api"` in the `:core_api` pipeline. A route in the router is a Ported Route (ADR 0004), so there is no separate switch.
 5. **Side effects**: `action` rows through the shared recorder, emails with core's recipient, template and variables, storage calls, Jobs and search-index writes (ADR 0009), and external calls behind Mox.

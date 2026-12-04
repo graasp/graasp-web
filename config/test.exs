@@ -79,3 +79,8 @@ config :admin, :base_host, "graasp.org"
 config :admin, :library_origin, "https://library.graasp.org"
 config :admin, :umami_origin, "http://localhost:8000"
 config :admin, :umami_req_options, plug: {Req.Test, Admin.UmamiApi}, retry: false
+
+# Explain which policy check failed in Ash's Forbidden errors
+config :ash, policies: [show_policy_breakdowns?: true]
+# Ash runs some work in tasks, outside the test's SQL sandbox
+config :ash, disable_async?: true

@@ -65,6 +65,11 @@ defmodule Admin.MixProject do
       {:phoenix_ecto, "~> 4.5"},
       {:ecto_sql, "~> 3.14"},
       {:postgrex, ">= 0.0.0"},
+      # domain layer over core's tables (ADR 0003)
+      {:ash, "~> 3.39"},
+      {:ash_postgres, "~> 2.16"},
+      # SAT solver that Ash policies need (C NIF)
+      {:picosat_elixir, "~> 0.2"},
       {:phoenix_html, "~> 4.1"},
       {:phoenix_live_reload, "~> 1.2", only: :dev},
       {:phoenix_live_view, "~> 1.1.0"},
@@ -189,7 +194,13 @@ defmodule Admin.MixProject do
         "esbuild admin --minify",
         "phx.digest"
       ],
-      precommit: ["compile --warning-as-errors", "deps.unlock --unused", "format", "test"],
+      precommit: [
+        "compile --warning-as-errors",
+        "deps.unlock --unused",
+        "format",
+        "ash_postgres.generate_migrations --check",
+        "test"
+      ],
       # checking code quality
       "check.format": ["format --check-formatted"],
       "check.credo": ["credo --strict"],
