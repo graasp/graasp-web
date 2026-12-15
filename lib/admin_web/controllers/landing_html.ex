@@ -386,20 +386,31 @@ defmodule AdminWeb.LandingHTML do
   attr :title, :string, required: true, doc: "The title of the footer section"
   attr :description, :string, required: true, doc: "The description of the project card"
   attr :image_src, :string, required: true, doc: "The image source of the project card"
+  attr :href, :string, default: nil, doc: "The external URL of the project, makes the card a link"
 
   def project_card(assigns) do
     ~H"""
-    <div class="flex flex-col gap-4 p-8 bg-base-100 rounded-2xl shadow-md">
+    <.dynamic_tag
+      tag_name={if @href, do: "a", else: "div"}
+      href={@href}
+      target={@href && "_blank"}
+      rel={@href && "noopener noreferrer"}
+      class={[
+        "flex flex-col gap-4 p-8 bg-base-100 rounded-2xl shadow-md",
+        @href && "transition hover:shadow-xl hover:-translate-y-1"
+      ]}
+    >
       <div class="flex flex-col items-center gap-2">
         <img alt={@title} src={@image_src} class="max-h-24" />
-        <p class="font-bold text-lg">
+        <p class="font-bold text-lg flex flex-row items-center gap-1">
           {@title}
+          <.icon :if={@href} name="hero-arrow-top-right-on-square" class="size-4" />
         </p>
         <p class="text-center">
           {@description}
         </p>
       </div>
-    </div>
+    </.dynamic_tag>
     """
   end
 
