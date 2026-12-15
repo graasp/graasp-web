@@ -54,7 +54,7 @@
       </div>
       <div class="flex flex-col gap-8 items-center">
         <h3 class="text-primary text-xl">{dgettext("landing", "Other projects")}</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <.project_card
             title={dgettext("landing", "Helvetas")}
             image_src="/images/projects/helvetas.svg"
@@ -72,6 +72,16 @@
               dgettext(
                 "landing",
                 "Active learning simulations for investigating the science of global warming"
+              )
+            }
+          />
+          <.project_card
+            title="NUCLEUS"
+            image_src="/images/projects/nucleus.webp"
+            description={
+              dgettext(
+                "landing",
+                "Connect High School STEM with Frontier Science, Research and Innovation (Erasmus+, KA220-SCH)"
               )
             }
           />
