@@ -151,6 +151,11 @@ msgstr ""
 msgid "Compose your learning material with interactive content"
 msgstr ""
 
+#: lib/admin_web/controllers/landing_html/about.html.heex:82
+#, elixir-autogen, elixir-format
+msgid "Connect High School STEM with Frontier Science, Research and Innovation (Erasmus+, KA220-SCH)"
+msgstr ""
+
 #: lib/admin_web/controllers/landing_html/index.html.heex:179
 #, elixir-autogen, elixir-format
 msgid "Decide who you invite"
@@ -211,7 +216,7 @@ msgstr ""
 msgid "Graasp is more than a Learning Experience Platform. It is a product behind which there is a Swiss Non-Profit Organization dedicated to advancing digital education. Our primary goal is to support educators and researchers every step of the way, providing help and training to achieve their objectives effectively."
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:126
+#: lib/admin_web/controllers/landing_html/about.html.heex:136
 #, elixir-autogen, elixir-format
 msgid "Have a question for us?"
 msgstr ""
@@ -251,7 +256,7 @@ msgstr ""
 msgid "Meet the people behind Graasp"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:83
+#: lib/admin_web/controllers/landing_html/about.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "Meet the team!"
 msgstr ""
@@ -291,7 +296,7 @@ msgstr ""
 msgid "President"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:108
+#: lib/admin_web/controllers/landing_html/about.html.heex:118
 #, elixir-autogen, elixir-format
 msgid "Research Papers"
 msgstr ""
@@ -437,7 +442,7 @@ msgctxt "footer link"
 msgid "Contact Us"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:130
+#: lib/admin_web/controllers/landing_html/about.html.heex:140
 #: lib/admin_web/controllers/landing_html/index.html.heex:268
 #: lib/admin_web/controllers/landing_html/index.html.heex:304
 #, elixir-autogen, elixir-format
