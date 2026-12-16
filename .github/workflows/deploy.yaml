@@ -62,6 +62,7 @@ jobs:
           VITE_RECAPTCHA: ${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
           VITE_GRAASP_H5P_INTEGRATION_URL: ${{ vars.VITE_GRAASP_H5P_INTEGRATION_URL }}
           VITE_GRAASP_REDIRECTION_HOST: ${{ vars.VITE_GRAASP_REDIRECTION_HOST }}
+          VITE_GRAASP_ASSETS_URL: ${{ vars.VITE_GRAASP_ASSETS_URL }}
         shell: bash
 
       - name: Configure AWS Credentials
