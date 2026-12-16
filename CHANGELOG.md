@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.0](https://github.com/graasp/graasp-web/compare/v0.16.0...v0.17.0) (2026-12-16)
+
+
+### Features
+
+* link Climate and NUCLEUS project cards on the about page ([#355](https://github.com/graasp/graasp-web/issues/355)) ([21f4a17](https://github.com/graasp/graasp-web/commit/21f4a172f376fc40fed2f7dfbd56614dc70b1231))
+
 ## [0.16.0](https://github.com/graasp/graasp-web/compare/v0.15.0...v0.16.0) (2026-12-15)
 
 
