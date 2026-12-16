@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.1](https://github.com/graasp/graasp-web/compare/v0.17.0...v0.17.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* pass assets url to the client build so pdfs use the pdf.js viewer ([#357](https://github.com/graasp/graasp-web/issues/357)) ([eeadb02](https://github.com/graasp/graasp-web/commit/eeadb02d0b2e315cf607bf85ab745d6f4a33307f))
+
 ## [0.17.0](https://github.com/graasp/graasp-web/compare/v0.16.0...v0.17.0) (2026-12-16)
 
 
