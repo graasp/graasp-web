@@ -21,67 +21,67 @@ msgstr "スイスに拠点を置くグラースプ協会がお届けします。
 msgid "Your Learning Experience Platform"
 msgstr "あなたの学習体験プラットフォーム"
 
-#: lib/admin_web/controllers/landing_html.ex:486
+#: lib/admin_web/controllers/landing_html.ex:513
 #, elixir-autogen, elixir-format
 msgid "About Us"
 msgstr "私たちについて"
 
-#: lib/admin_web/controllers/landing_html.ex:495
+#: lib/admin_web/controllers/landing_html.ex:522
 #, elixir-autogen, elixir-format
 msgid "Blog"
 msgstr "ブログ"
 
-#: lib/admin_web/controllers/landing_html.ex:480
+#: lib/admin_web/controllers/landing_html.ex:507
 #, elixir-autogen, elixir-format
 msgid "Content"
 msgstr "コンテンツ"
 
-#: lib/admin_web/controllers/landing_html.ex:476
+#: lib/admin_web/controllers/landing_html.ex:503
 #, elixir-autogen, elixir-format
 msgid "Developed in Switzerland by the Graasp association"
 msgstr "スイスのグラースプ協会によって開発されました"
 
-#: lib/admin_web/controllers/landing_html.ex:564
+#: lib/admin_web/controllers/landing_html.ex:591
 #, elixir-autogen, elixir-format
 msgid "Disclaimer"
 msgstr "免責事項"
 
-#: lib/admin_web/controllers/landing_html.ex:482
+#: lib/admin_web/controllers/landing_html.ex:509
 #, elixir-autogen, elixir-format
 msgid "Home"
 msgstr "家"
 
-#: lib/admin_web/controllers/landing_html.ex:597
+#: lib/admin_web/controllers/landing_html.ex:624
 #, elixir-autogen, elixir-format
 msgid "Idea illustrations by Storyset"
 msgstr "Storysetによるアイデアイラスト"
 
-#: lib/admin_web/controllers/landing_html.ex:556
+#: lib/admin_web/controllers/landing_html.ex:583
 #, elixir-autogen, elixir-format
 msgid "Other"
 msgstr "他の"
 
-#: lib/admin_web/controllers/landing_html.ex:498
+#: lib/admin_web/controllers/landing_html.ex:525
 #, elixir-autogen, elixir-format
 msgid "Partners"
 msgstr "パートナー"
 
-#: lib/admin_web/controllers/landing_html.ex:561
+#: lib/admin_web/controllers/landing_html.ex:588
 #, elixir-autogen, elixir-format
 msgid "Privacy Policy"
 msgstr "プライバシーポリシー"
 
-#: lib/admin_web/controllers/landing_html.ex:536
+#: lib/admin_web/controllers/landing_html.ex:563
 #, elixir-autogen, elixir-format
 msgid "Social Media"
 msgstr "ソーシャルメディア"
 
-#: lib/admin_web/controllers/landing_html.ex:489
+#: lib/admin_web/controllers/landing_html.ex:516
 #, elixir-autogen, elixir-format
 msgid "Support"
 msgstr "サポート"
 
-#: lib/admin_web/controllers/landing_html.ex:558
+#: lib/admin_web/controllers/landing_html.ex:585
 #, elixir-autogen, elixir-format
 msgid "Terms of Use"
 msgstr "利用規約"
@@ -91,7 +91,7 @@ msgstr "利用規約"
 msgid "About the association"
 msgstr "協会について"
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:72
+#: lib/admin_web/controllers/landing_html/about.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "Active learning simulations for investigating the science of global warming"
 msgstr "地球温暖化の科学を研究するためのアクティブラーニングシミュレーション"
@@ -151,7 +151,7 @@ msgstr "若者を対象に移住ルートに関する研修を行うための協
 msgid "Compose your learning material with interactive content"
 msgstr "インタラクティブなコンテンツを使って学習教材を作成しましょう。"
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:82
+#: lib/admin_web/controllers/landing_html/about.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "Connect High School STEM with Frontier Science, Research and Innovation (Erasmus+, KA220-SCH)"
 msgstr "高校のSTEM教育を最先端の科学・研究・イノベーションと結びつける（Erasmus+、KA220-SCH）"
@@ -216,7 +216,7 @@ msgstr "グラースプ協会"
 msgid "Graasp is more than a Learning Experience Platform. It is a product behind which there is a Swiss Non-Profit Organization dedicated to advancing digital education. Our primary goal is to support educators and researchers every step of the way, providing help and training to achieve their objectives effectively."
 msgstr "Graaspは単なる学習体験プラットフォームではありません。スイスの非営利団体がデジタル教育の推進に尽力する製品です。私たちの主な目標は、教育者や研究者をあらゆる段階でサポートし、目標達成のための支援とトレーニングを提供することです。"
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:136
+#: lib/admin_web/controllers/landing_html/about.html.heex:138
 #, elixir-autogen, elixir-format
 msgid "Have a question for us?"
 msgstr "ご質問はありますか？"
@@ -256,7 +256,7 @@ msgstr "クラスや同僚と共有する方法について詳しくはこちら
 msgid "Meet the people behind Graasp"
 msgstr "Graaspの開発者たちをご紹介します"
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:93
+#: lib/admin_web/controllers/landing_html/about.html.heex:95
 #, elixir-autogen, elixir-format
 msgid "Meet the team!"
 msgstr "チームをご紹介します！"
@@ -296,7 +296,7 @@ msgstr "私たちの使命"
 msgid "President"
 msgstr "社長"
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:118
+#: lib/admin_web/controllers/landing_html/about.html.heex:120
 #, elixir-autogen, elixir-format
 msgid "Research Papers"
 msgstr "研究論文"
@@ -431,18 +431,18 @@ msgstr "OERとは何ですか？"
 msgid "With Graasp, you can easily bring your teaching materials online, turning images, PDFs, and traditional resources into interactive digital lessons in minutes."
 msgstr "Graaspを使えば、教材を簡単にオンライン化できます。画像、PDF、従来のリソースを、わずか数分でインタラクティブなデジタルレッスンに変換できます。"
 
-#: lib/admin_web/controllers/landing_html.ex:454
+#: lib/admin_web/controllers/landing_html.ex:481
 #, elixir-autogen, elixir-format
 msgid "View the website of %{institution}, one of our supporting entities"
 msgstr "当団体の支援団体の一つである%{institution}のウェブサイトをご覧ください。"
 
-#: lib/admin_web/controllers/landing_html.ex:492
+#: lib/admin_web/controllers/landing_html.ex:519
 #, elixir-autogen, elixir-format, fuzzy
 msgctxt "footer link"
 msgid "Contact Us"
 msgstr "お問い合わせ"
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:140
+#: lib/admin_web/controllers/landing_html/about.html.heex:142
 #: lib/admin_web/controllers/landing_html/index.html.heex:268
 #: lib/admin_web/controllers/landing_html/index.html.heex:304
 #, elixir-autogen, elixir-format, fuzzy

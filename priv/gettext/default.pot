@@ -329,7 +329,7 @@ msgctxt "documentation section"
 msgid "intro"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:573
+#: lib/admin_web/controllers/landing_html.ex:600
 #: lib/admin_web/live/library_live/show.ex:160
 #, elixir-autogen, elixir-format
 msgid "Language"

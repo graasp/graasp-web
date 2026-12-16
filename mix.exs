@@ -189,7 +189,13 @@ defmodule Admin.MixProject do
         "esbuild admin --minify",
         "phx.digest"
       ],
-      precommit: ["compile --warning-as-errors", "deps.unlock --unused", "format", "test"],
+      precommit: [
+        "compile --warning-as-errors",
+        "deps.unlock --unused",
+        "format",
+        "check.translations",
+        "test"
+      ],
       # checking code quality
       "check.format": ["format --check-formatted"],
       "check.credo": ["credo --strict"],

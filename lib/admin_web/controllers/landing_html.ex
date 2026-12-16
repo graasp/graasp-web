@@ -386,19 +386,46 @@ defmodule AdminWeb.LandingHTML do
   attr :title, :string, required: true, doc: "The title of the footer section"
   attr :description, :string, required: true, doc: "The description of the project card"
   attr :image_src, :string, required: true, doc: "The image source of the project card"
+  attr :href, :string, default: nil, doc: "The external URL of the project, makes the card a link"
 
   def project_card(assigns) do
     ~H"""
-    <div class="flex flex-col gap-4 p-8 bg-base-100 rounded-2xl shadow-md">
-      <div class="flex flex-col items-center gap-2">
-        <img alt={@title} src={@image_src} class="max-h-24" />
-        <p class="font-bold text-lg">
-          {@title}
-        </p>
-        <p class="text-center">
-          {@description}
-        </p>
-      </div>
+    <.link
+      :if={@href}
+      href={@href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex flex-col gap-4 p-8 bg-base-100 rounded-2xl shadow-md transition hover:shadow-xl hover:-translate-y-1"
+    >
+      <.project_card_content
+        title={@title}
+        description={@description}
+        image_src={@image_src}
+        external
+      />
+    </.link>
+    <div :if={!@href} class="flex flex-col gap-4 p-8 bg-base-100 rounded-2xl shadow-md">
+      <.project_card_content title={@title} description={@description} image_src={@image_src} />
+    </div>
+    """
+  end
+
+  attr :title, :string, required: true
+  attr :description, :string, required: true
+  attr :image_src, :string, required: true
+  attr :external, :boolean, default: false
+
+  defp project_card_content(assigns) do
+    ~H"""
+    <div class="flex flex-col items-center gap-2">
+      <img alt={@title} src={@image_src} class="max-h-24" />
+      <p class="font-bold text-lg flex flex-row items-center gap-1">
+        {@title}
+        <.icon :if={@external} name="hero-arrow-top-right-on-square" class="size-4" />
+      </p>
+      <p class="text-center">
+        {@description}
+      </p>
     </div>
     """
   end

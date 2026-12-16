@@ -21,67 +21,67 @@ msgstr "Presentado por la Asociación Graasp con sede en Suiza"
 msgid "Your Learning Experience Platform"
 msgstr "Su plataforma de experiencia de aprendizaje"
 
-#: lib/admin_web/controllers/landing_html.ex:486
+#: lib/admin_web/controllers/landing_html.ex:513
 #, elixir-autogen, elixir-format
 msgid "About Us"
 msgstr "Sobre nosotros"
 
-#: lib/admin_web/controllers/landing_html.ex:495
+#: lib/admin_web/controllers/landing_html.ex:522
 #, elixir-autogen, elixir-format
 msgid "Blog"
 msgstr "Blog"
 
-#: lib/admin_web/controllers/landing_html.ex:480
+#: lib/admin_web/controllers/landing_html.ex:507
 #, elixir-autogen, elixir-format
 msgid "Content"
 msgstr "Contenido"
 
-#: lib/admin_web/controllers/landing_html.ex:476
+#: lib/admin_web/controllers/landing_html.ex:503
 #, elixir-autogen, elixir-format
 msgid "Developed in Switzerland by the Graasp association"
 msgstr "Desarrollado en Suiza por la asociación Graasp"
 
-#: lib/admin_web/controllers/landing_html.ex:564
+#: lib/admin_web/controllers/landing_html.ex:591
 #, elixir-autogen, elixir-format
 msgid "Disclaimer"
 msgstr "Descargo de responsabilidad"
 
-#: lib/admin_web/controllers/landing_html.ex:482
+#: lib/admin_web/controllers/landing_html.ex:509
 #, elixir-autogen, elixir-format
 msgid "Home"
 msgstr "Hogar"
 
-#: lib/admin_web/controllers/landing_html.ex:597
+#: lib/admin_web/controllers/landing_html.ex:624
 #, elixir-autogen, elixir-format
 msgid "Idea illustrations by Storyset"
 msgstr "Ilustraciones de ideas de Storyset"
 
-#: lib/admin_web/controllers/landing_html.ex:556
+#: lib/admin_web/controllers/landing_html.ex:583
 #, elixir-autogen, elixir-format
 msgid "Other"
 msgstr "Otro"
 
-#: lib/admin_web/controllers/landing_html.ex:498
+#: lib/admin_web/controllers/landing_html.ex:525
 #, elixir-autogen, elixir-format
 msgid "Partners"
 msgstr "Fogonadura"
 
-#: lib/admin_web/controllers/landing_html.ex:561
+#: lib/admin_web/controllers/landing_html.ex:588
 #, elixir-autogen, elixir-format
 msgid "Privacy Policy"
 msgstr "política de privacidad"
 
-#: lib/admin_web/controllers/landing_html.ex:536
+#: lib/admin_web/controllers/landing_html.ex:563
 #, elixir-autogen, elixir-format
 msgid "Social Media"
 msgstr "Redes sociales"
 
-#: lib/admin_web/controllers/landing_html.ex:489
+#: lib/admin_web/controllers/landing_html.ex:516
 #, elixir-autogen, elixir-format
 msgid "Support"
 msgstr "Apoyo"
 
-#: lib/admin_web/controllers/landing_html.ex:558
+#: lib/admin_web/controllers/landing_html.ex:585
 #, elixir-autogen, elixir-format
 msgid "Terms of Use"
 msgstr "Condiciones de uso"
@@ -91,7 +91,7 @@ msgstr "Condiciones de uso"
 msgid "About the association"
 msgstr "Sobre la asociación"
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:72
+#: lib/admin_web/controllers/landing_html/about.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "Active learning simulations for investigating the science of global warming"
 msgstr "Simulaciones de aprendizaje activo para investigar la ciencia del calentamiento global"
@@ -151,7 +151,7 @@ msgstr "Plataforma digital colaborativa para la formación de jóvenes en rutas 
 msgid "Compose your learning material with interactive content"
 msgstr "Componga su material de aprendizaje con contenido interactivo"
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:82
+#: lib/admin_web/controllers/landing_html/about.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "Connect High School STEM with Frontier Science, Research and Innovation (Erasmus+, KA220-SCH)"
 msgstr "Conectar las materias STEM de secundaria con la ciencia, la investigación y la innovación de vanguardia (Erasmus+, KA220-SCH)"
@@ -216,7 +216,7 @@ msgstr "Asociación Graasp"
 msgid "Graasp is more than a Learning Experience Platform. It is a product behind which there is a Swiss Non-Profit Organization dedicated to advancing digital education. Our primary goal is to support educators and researchers every step of the way, providing help and training to achieve their objectives effectively."
 msgstr "Graasp es más que una plataforma de experiencia de aprendizaje. Es un producto respaldado por una organización suiza sin fines de lucro dedicada a impulsar la educación digital. Nuestro principal objetivo es apoyar a educadores e investigadores en cada etapa del proceso, brindándoles ayuda y capacitación para que logren sus objetivos eficazmente."
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:136
+#: lib/admin_web/controllers/landing_html/about.html.heex:138
 #, elixir-autogen, elixir-format
 msgid "Have a question for us?"
 msgstr "¿Tiene alguna pregunta para nosotros?"
@@ -256,7 +256,7 @@ msgstr "Obtenga más información sobre cómo compartir con su clase y colegas"
 msgid "Meet the people behind Graasp"
 msgstr "Conozca a las personas detrás de Graasp"
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:93
+#: lib/admin_web/controllers/landing_html/about.html.heex:95
 #, elixir-autogen, elixir-format
 msgid "Meet the team!"
 msgstr "¡Conoce al equipo!"
@@ -296,7 +296,7 @@ msgstr "Nuestras misiones"
 msgid "President"
 msgstr "Presidente"
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:118
+#: lib/admin_web/controllers/landing_html/about.html.heex:120
 #, elixir-autogen, elixir-format
 msgid "Research Papers"
 msgstr "Artículos de investigación"
@@ -431,18 +431,18 @@ msgstr "¿Qué son los REA?"
 msgid "With Graasp, you can easily bring your teaching materials online, turning images, PDFs, and traditional resources into interactive digital lessons in minutes."
 msgstr "Con Graasp, puedes poner fácilmente tus materiales de enseñanza en línea, convirtiendo imágenes, archivos PDF y recursos tradicionales en lecciones digitales interactivas en minutos."
 
-#: lib/admin_web/controllers/landing_html.ex:454
+#: lib/admin_web/controllers/landing_html.ex:481
 #, elixir-autogen, elixir-format
 msgid "View the website of %{institution}, one of our supporting entities"
 msgstr "Visita el sitio web de %{institution}, una de nuestras entidades de apoyo"
 
-#: lib/admin_web/controllers/landing_html.ex:492
+#: lib/admin_web/controllers/landing_html.ex:519
 #, elixir-autogen, elixir-format, fuzzy
 msgctxt "footer link"
 msgid "Contact Us"
 msgstr "Contáctenos"
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:140
+#: lib/admin_web/controllers/landing_html/about.html.heex:142
 #: lib/admin_web/controllers/landing_html/index.html.heex:268
 #: lib/admin_web/controllers/landing_html/index.html.heex:304
 #, elixir-autogen, elixir-format, fuzzy
@@ -479,7 +479,7 @@ msgstr "Cápsulas publicadas"
 #: lib/admin_web/controllers/landing_html/index.html.heex:174
 #, elixir-autogen, elixir-format
 msgid "Find the best sharing option for your use case"
-msgstr ""
+msgstr "Encuentra la mejor opción para compartir según tu caso de uso"
 
 #: lib/admin_web/controllers/landing_html/index.html.heex:134
 #, elixir-autogen, elixir-format, fuzzy

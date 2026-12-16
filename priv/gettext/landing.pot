@@ -21,67 +21,67 @@ msgstr ""
 msgid "Your Learning Experience Platform"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:486
+#: lib/admin_web/controllers/landing_html.ex:513
 #, elixir-autogen, elixir-format
 msgid "About Us"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:495
+#: lib/admin_web/controllers/landing_html.ex:522
 #, elixir-autogen, elixir-format
 msgid "Blog"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:480
+#: lib/admin_web/controllers/landing_html.ex:507
 #, elixir-autogen, elixir-format
 msgid "Content"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:476
+#: lib/admin_web/controllers/landing_html.ex:503
 #, elixir-autogen, elixir-format
 msgid "Developed in Switzerland by the Graasp association"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:564
+#: lib/admin_web/controllers/landing_html.ex:591
 #, elixir-autogen, elixir-format
 msgid "Disclaimer"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:482
+#: lib/admin_web/controllers/landing_html.ex:509
 #, elixir-autogen, elixir-format
 msgid "Home"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:597
+#: lib/admin_web/controllers/landing_html.ex:624
 #, elixir-autogen, elixir-format
 msgid "Idea illustrations by Storyset"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:556
+#: lib/admin_web/controllers/landing_html.ex:583
 #, elixir-autogen, elixir-format
 msgid "Other"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:498
+#: lib/admin_web/controllers/landing_html.ex:525
 #, elixir-autogen, elixir-format
 msgid "Partners"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:561
+#: lib/admin_web/controllers/landing_html.ex:588
 #, elixir-autogen, elixir-format
 msgid "Privacy Policy"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:536
+#: lib/admin_web/controllers/landing_html.ex:563
 #, elixir-autogen, elixir-format
 msgid "Social Media"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:489
+#: lib/admin_web/controllers/landing_html.ex:516
 #, elixir-autogen, elixir-format
 msgid "Support"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:558
+#: lib/admin_web/controllers/landing_html.ex:585
 #, elixir-autogen, elixir-format
 msgid "Terms of Use"
 msgstr ""
@@ -91,7 +91,7 @@ msgstr ""
 msgid "About the association"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:72
+#: lib/admin_web/controllers/landing_html/about.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "Active learning simulations for investigating the science of global warming"
 msgstr ""
@@ -151,7 +151,7 @@ msgstr ""
 msgid "Compose your learning material with interactive content"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:82
+#: lib/admin_web/controllers/landing_html/about.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "Connect High School STEM with Frontier Science, Research and Innovation (Erasmus+, KA220-SCH)"
 msgstr ""
@@ -216,7 +216,7 @@ msgstr ""
 msgid "Graasp is more than a Learning Experience Platform. It is a product behind which there is a Swiss Non-Profit Organization dedicated to advancing digital education. Our primary goal is to support educators and researchers every step of the way, providing help and training to achieve their objectives effectively."
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:136
+#: lib/admin_web/controllers/landing_html/about.html.heex:138
 #, elixir-autogen, elixir-format
 msgid "Have a question for us?"
 msgstr ""
@@ -256,7 +256,7 @@ msgstr ""
 msgid "Meet the people behind Graasp"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:93
+#: lib/admin_web/controllers/landing_html/about.html.heex:95
 #, elixir-autogen, elixir-format
 msgid "Meet the team!"
 msgstr ""
@@ -296,7 +296,7 @@ msgstr ""
 msgid "President"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:118
+#: lib/admin_web/controllers/landing_html/about.html.heex:120
 #, elixir-autogen, elixir-format
 msgid "Research Papers"
 msgstr ""
@@ -431,18 +431,18 @@ msgstr ""
 msgid "With Graasp, you can easily bring your teaching materials online, turning images, PDFs, and traditional resources into interactive digital lessons in minutes."
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:454
+#: lib/admin_web/controllers/landing_html.ex:481
 #, elixir-autogen, elixir-format
 msgid "View the website of %{institution}, one of our supporting entities"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html.ex:492
+#: lib/admin_web/controllers/landing_html.ex:519
 #, elixir-autogen, elixir-format
 msgctxt "footer link"
 msgid "Contact Us"
 msgstr ""
 
-#: lib/admin_web/controllers/landing_html/about.html.heex:140
+#: lib/admin_web/controllers/landing_html/about.html.heex:142
 #: lib/admin_web/controllers/landing_html/index.html.heex:268
 #: lib/admin_web/controllers/landing_html/index.html.heex:304
 #, elixir-autogen, elixir-format
